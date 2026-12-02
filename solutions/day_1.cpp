@@ -11,7 +11,7 @@
 
 static std::vector<std::pair<int, int>> get_frequencies(const std::vector<int>& nums) {
     std::unordered_map<int, int> counts;
-    for (int num: nums) {
+    for (int num : nums) {
         counts[num]++;
     }
 
