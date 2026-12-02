@@ -4,5 +4,8 @@
 
 #ifndef ADVENT_OF_CODE_26_INPUT_H
 #define ADVENT_OF_CODE_26_INPUT_H
+#include <vector>
+
+std::vector<int> read_ints(const std::string& file_path);
 
 #endif //ADVENT_OF_CODE_26_INPUT_H

@@ -8,3 +8,5 @@ add_executable(advent_of_code_26 main.cpp
         day_1.h
         input.cpp
         input.h)
+
+file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/inputs DESTINATION ${CMAKE_CURRENT_BINARY_DIR})
