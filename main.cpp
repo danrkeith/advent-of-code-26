@@ -1,14 +1,11 @@
 #include <iostream>
-#include <vector>
 
-#include "solutions/day_1.h"
-#include "input.h"
+#include "solutions/day_2.h"
 
 int main() {
-    const std::vector<int> ids = read_ints("inputs/day_1.txt");
+    const std::string program = "roygbv";
 
-    std::cout << multiple_of_three_most_common(ids) << std::endl;
-    std::cout << multiple_of_three_least_common(ids) << std::endl;
+    std::cout << distance_travelled_given_program(program) << std::endl;
 
     return 0;
 }

@@ -7,7 +7,7 @@
 #include <fstream>
 #include <iostream>
 
-std::vector<int> read_ints(const std::string &file_path) {
+std::vector<int> read_ints(const std::string& file_path) {
     std::ifstream file(file_path);
 
     if (!file.is_open()) {
