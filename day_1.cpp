@@ -31,6 +31,16 @@ int multiple_of_three_most_common(const std::vector<int> &ids) {
     return frequency_pairs[0].first * frequency_pairs[1].first * frequency_pairs[2].first;
 }
 
-int multiple_of_three_least_common(std::vector<int> &ids) {
-    return 0;
+int multiple_of_three_least_common(const std::vector<int> &ids) {
+    std::vector<std::pair<int, int>> frequency_pairs = get_frequencies(ids);
+
+    std::ranges::partial_sort(
+        frequency_pairs,
+        frequency_pairs.begin() + 3,
+        [](const std::pair<int, int> &a, const std::pair<int, int> &b) {
+            return a.second < b.second;
+        }
+    );
+
+    return frequency_pairs[0].first * frequency_pairs[1].first * frequency_pairs[2].first;
 }
