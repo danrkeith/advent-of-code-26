@@ -7,13 +7,12 @@
 #include <unordered_map>
 
 constexpr std::string WAYPOINTS = "roygbv";
+constexpr int MAX_WAYPOINT_POSITION = WAYPOINTS.size() - 1;
 
 static std::unordered_map<char, int> get_waypoint_positions() {
     std::unordered_map<char, int> waypoint_positions;
 
-    // Since the robot starts on the first waypoint, move this to the back.
-    waypoint_positions[WAYPOINTS[0]] = WAYPOINTS.size();
-    for (size_t i = 1; i < WAYPOINTS.size(); ++i) {
+    for (size_t i = 0; i < WAYPOINTS.size(); ++i) {
         waypoint_positions[WAYPOINTS[i]] = static_cast<int>(i);
     }
 
@@ -44,17 +43,14 @@ int distance_travelled_given_program(const std::string& program) {
 int distance_travelled_when_program_rearranged_for_max_distance(const std::string& program) {
     std::unordered_map<char, int> waypoint_positions = get_waypoint_positions();
 
-    int earliest_waypoint_position = WAYPOINTS.size();
-    int latest_waypoint_position = 1;
+    int earliest_waypoint_position = MAX_WAYPOINT_POSITION;
 
     for (char waypoint : program) {
         int waypoint_position = waypoint_positions[waypoint];
 
         earliest_waypoint_position = std::min(earliest_waypoint_position, waypoint_position);
-        latest_waypoint_position = std::max(latest_waypoint_position, waypoint_position);
 
-        // Break if the program visits every waypoint
-        if (earliest_waypoint_position == 1 && latest_waypoint_position == WAYPOINTS.size()) {
+        if (earliest_waypoint_position == 0) {
             break;
         }
     }
@@ -62,11 +58,8 @@ int distance_travelled_when_program_rearranged_for_max_distance(const std::strin
     // Begin with assumption that every journey is max distance
     int distance = static_cast<int>(program.size()) * 6;
 
-    // There will be a shorter journey when moving to an earlier position:
-    // - When moving from beginning to first waypoint
-    // - When moving from first waypoint to last gradually
-    distance -= static_cast<int>(WAYPOINTS.size()) - latest_waypoint_position;
-    distance -= latest_waypoint_position - earliest_waypoint_position;
+    // There will be a shorter journey when moving to an earlier position
+    distance -= MAX_WAYPOINT_POSITION - earliest_waypoint_position;
 
     return distance;
 }
