@@ -8,6 +8,7 @@
 
 
 int multiple_of_three_most_common(const std::vector<int> &ids);
+
 int multiple_of_three_least_common(const std::vector<int> &ids);
 
 

@@ -7,6 +7,7 @@
 #include <algorithm>
 #include <iostream>
 #include <unordered_map>
+#include <vector>
 
 static std::vector<std::pair<int, int>> get_frequencies(const std::vector<int> &nums) {
     std::unordered_map<int, int> counts;

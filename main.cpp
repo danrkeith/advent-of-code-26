@@ -1,7 +1,7 @@
 #include <iostream>
 #include <vector>
 
-#include "day_1.h"
+#include "solutions/day_1.h"
 #include "input.h"
 
 int main() {
