@@ -6,6 +6,7 @@
 
 #include <fstream>
 #include <iostream>
+#include <sstream>
 
 std::vector<int> read_ints(const std::string& file_path) {
     std::ifstream file(file_path);
@@ -22,4 +23,17 @@ std::vector<int> read_ints(const std::string& file_path) {
     }
 
     return ints;
+}
+
+std::string read_string(const std::string& file_path) {
+    std::ifstream file(file_path);
+
+    if (!file.is_open()) {
+        std::cerr << "Error: Could not open file at " << std::filesystem::absolute(file_path) << "\n";
+    }
+
+    std::stringstream buffer;
+    buffer << file.rdbuf();
+
+    return buffer.str();
 }
