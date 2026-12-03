@@ -24,6 +24,7 @@ static void day_3() {
     const std::vector<std::vector<bool>> grid = read_boolean_grid("inputs/day_3.txt");
 
     std::cout << "Number of squares: " << number_of_squares(grid) << std::endl;
+    std::cout << "Number of squares including rotations: " << number_of_squares_including_rotations(grid) << std::endl;
 }
 
 int main() {
