@@ -9,6 +9,8 @@ add_executable(advent_of_code_26 main.cpp
         solutions/day_1.cpp
         solutions/day_1.h
         solutions/day_2.cpp
-        solutions/day_2.h)
+        solutions/day_2.h
+        solutions/day_3.cpp
+        solutions/day_3.h)
 
 file(COPY ${CMAKE_CURRENT_SOURCE_DIR}/inputs DESTINATION ${CMAKE_CURRENT_BINARY_DIR})

@@ -37,3 +37,26 @@ std::string read_string(const std::string& file_path) {
 
     return buffer.str();
 }
+
+std::vector<std::vector<bool>> read_boolean_grid(const std::string& file_path, const char true_char) {
+    std::ifstream file(file_path);
+
+    if (!file.is_open()) {
+        std::cerr << "Error: Could not open file at " << std::filesystem::absolute(file_path) << "\n";
+    }
+
+    std::vector<std::vector<bool>> grid;
+
+    std::string line;
+    while (std::getline(file, line)) {
+        std::vector<bool> row;
+
+        for (const char c : line) {
+            row.push_back(c == true_char);
+        }
+
+        grid.push_back(row);
+    }
+
+    return grid;
+}

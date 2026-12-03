@@ -3,6 +3,7 @@
 #include "input.h"
 #include "solutions/day_1.h"
 #include "solutions/day_2.h"
+#include "solutions/day_3.h"
 
 static void day_1() {
     const std::vector<int> ids = read_ints("inputs/day_1.txt");
@@ -19,6 +20,12 @@ static void day_2() {
             distance_travelled_when_program_is_rearranged_for_max_distance(program) << std::endl;
 }
 
+static void day_3() {
+    const std::vector<std::vector<bool>> grid = read_boolean_grid("inputs/day_3.txt");
+
+    std::cout << "Number of squares: " << number_of_squares(grid) << std::endl;
+}
+
 int main() {
     int day;
 
@@ -33,6 +40,9 @@ int main() {
                 break;
             case 2:
                 day_2();
+                break;
+            case 3:
+                day_3();
                 break;
             default:
                 std::cout << "Invalid day" << std::endl;
