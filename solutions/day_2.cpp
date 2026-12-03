@@ -40,7 +40,7 @@ int distance_travelled_given_program(const std::string& program) {
     return distance;
 }
 
-int distance_travelled_when_program_rearranged_for_max_distance(const std::string& program) {
+int distance_travelled_when_program_is_rearranged_for_max_distance(const std::string& program) {
     std::unordered_map<char, int> waypoint_positions = get_waypoint_positions();
 
     int earliest_waypoint_position = MAX_WAYPOINT_POSITION;

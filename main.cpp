@@ -1,12 +1,45 @@
 #include <iostream>
 
 #include "input.h"
+#include "solutions/day_1.h"
 #include "solutions/day_2.h"
 
-int main() {
+static void day_1() {
+    const std::vector<int> ids = read_ints("inputs/day_1.txt");
+
+    std::cout << "Multiple of three most common ids: " << multiple_of_three_most_common(ids) << std::endl;
+    std::cout << "Multiple of three least common ids: " << multiple_of_three_least_common(ids) << std::endl;
+}
+
+static void day_2() {
     const std::string program = read_string("inputs/day_2.txt");
 
-    std::cout << distance_travelled_when_program_rearranged_for_max_distance(program) << std::endl;
+    std::cout << "Distance travelled given program: " << distance_travelled_given_program(program) << std::endl;
+    std::cout << "Distance travelled when program is rearranged for max distance: " <<
+            distance_travelled_when_program_is_rearranged_for_max_distance(program) << std::endl;
+}
+
+int main() {
+    int day;
+
+    while (
+        std::cout << "Day: "
+        && std::cin >> day
+        && day != -1
+    ) {
+        switch (day) {
+            case 1:
+                day_1();
+                break;
+            case 2:
+                day_2();
+                break;
+            default:
+                std::cout << "Invalid day" << std::endl;
+        }
+
+        std::cout << std::endl;
+    }
 
     return 0;
 }
