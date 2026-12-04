@@ -4,6 +4,7 @@
 #include "solutions/day_1.h"
 #include "solutions/day_2.h"
 #include "solutions/day_3.h"
+#include "solutions/day_4.h"
 
 static void day_1() {
     const std::vector<int> ids = read_ints("inputs/day_1.txt");
@@ -27,6 +28,12 @@ static void day_3() {
     std::cout << "Number of squares including rotations: " << number_of_squares_including_rotations(grid) << std::endl;
 }
 
+static void day_4() {
+    const std::vector<std::string> barcodes = read_strings("inputs/day_4.txt");
+
+    std::cout << "Minimum instructions: " << minimum_instructions(barcodes) << std::endl;
+}
+
 int main() {
     int day;
 
@@ -44,6 +51,9 @@ int main() {
                 break;
             case 3:
                 day_3();
+                break;
+            case 4:
+                day_4();
                 break;
             default:
                 std::cout << "Invalid day" << std::endl;
