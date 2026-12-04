@@ -52,3 +52,13 @@ int minimum_instructions(const std::vector<std::string>& barcodes) {
 
     return sum;
 }
+
+int minimum_instructions_as_one_barcode(const std::vector<std::string>& barcodes) {
+    std::string barcode;
+
+    for (const std::string& segment : barcodes) {
+        barcode += segment;
+    }
+
+    return minimum_instructions(barcode);
+}

@@ -9,5 +9,7 @@
 
 int minimum_instructions(const std::vector<std::string>& barcodes);
 
+int minimum_instructions_as_one_barcode(const std::vector<std::string>& barcodes);
+
 
 #endif //ADVENT_OF_CODE_26_DAY_4_H

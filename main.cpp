@@ -31,7 +31,8 @@ static void day_3() {
 static void day_4() {
     const std::vector<std::string> barcodes = read_strings("inputs/day_4.txt");
 
-    std::cout << "Minimum instructions: " << minimum_instructions(barcodes) << std::endl;
+    std::cout << "Minimum instructions as separate barcodes: " << minimum_instructions(barcodes) << std::endl;
+    std::cout << "Minimum instructions as one barcode: " << minimum_instructions_as_one_barcode(barcodes) << std::endl;
 }
 
 int main() {
