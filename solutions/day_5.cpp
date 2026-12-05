@@ -5,9 +5,25 @@
 #include "day_5.h"
 
 #include <algorithm>
-#include <format>
 #include <map>
+#include <queue>
+#include <ranges>
+#include <sstream>
+#include <unordered_map>
+#include <vector>
 
+
+static std::vector<std::string> split(const std::string& str, const char del) {
+    std::vector<std::string> tokens;
+    std::stringstream ss(str);
+    std::string token;
+
+    while (std::getline(ss, token, del)) {
+        tokens.push_back(token);
+    }
+
+    return tokens;
+}
 
 static int value_of(const char c) {
     return c - '0';
@@ -68,15 +84,37 @@ static int apply_button(const int screen, const std::string& button) {
     }
 }
 
-int sum_of_reachable_numbers(const std::string& buttons) {
-    int screen = 0;
+int sum_of_reachable_numbers_in_3_presses(const std::string& buttons_str) {
+    const std::vector<std::string> buttons = split(buttons_str, ' ');
 
-    screen = apply_button(screen, "[9]");
-    screen = apply_button(screen, "[*6]");
-    screen = apply_button(screen, "[/3]");
-    screen = apply_button(screen, "[1->3]");
-    screen = apply_button(screen, "[oct]");
-    screen = apply_button(screen, "[bksp]");
+    std::queue<int> screen_queue;
+    std::unordered_map<int, int> dist_to_screen;
+    screen_queue.push(0);
+    dist_to_screen[0] = 0;
 
-    return 0;
+    // Breadth-first search
+    while (!screen_queue.empty()) {
+        int current = screen_queue.front();
+        screen_queue.pop();
+
+        if (dist_to_screen[current] != 3) {
+            // Hit another button
+            for (const std::string& button : buttons) {
+                const int neighbour = apply_button(current, button);
+                const int dist_to_neighbour_via_current = dist_to_screen[current] + 1;
+
+                if (!dist_to_screen.contains(neighbour) || dist_to_neighbour_via_current < dist_to_screen[neighbour]) {
+                    dist_to_screen[neighbour] = dist_to_neighbour_via_current;
+                    screen_queue.push(neighbour);
+                }
+            }
+        }
+    }
+
+    // Sum all encountered screens
+    int sum = 0;
+    for (const int screen : dist_to_screen | std::views::keys) {
+        sum += screen;
+    }
+    return sum;
 }

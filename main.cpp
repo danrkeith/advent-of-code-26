@@ -39,7 +39,7 @@ static void day_4() {
 static void day_5() {
     const std::string buttons = read_string("inputs/day_5.txt");
 
-    std::cout << "Sum of reachable numbers: " << sum_of_reachable_numbers(buttons) << std::endl;
+    std::cout << "Sum of reachable numbers: " << sum_of_reachable_numbers_in_3_presses(buttons) << std::endl;
 }
 
 int main() {
