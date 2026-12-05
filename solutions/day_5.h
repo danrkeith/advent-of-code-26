@@ -9,5 +9,7 @@
 
 int sum_of_reachable_numbers_in_3_presses(const std::string& buttons_str);
 
+int sum_of_reachable_numbers_not_exceeding_4_digits(const std::string& buttons_str);
+
 
 #endif //ADVENT_OF_CODE_26_DAY_5_H

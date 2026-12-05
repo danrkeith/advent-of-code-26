@@ -10,6 +10,7 @@
 #include <ranges>
 #include <sstream>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 
 
@@ -94,9 +95,10 @@ int sum_of_reachable_numbers_in_3_presses(const std::string& buttons_str) {
 
     // Breadth-first search
     while (!screen_queue.empty()) {
-        int current = screen_queue.front();
+        const int current = screen_queue.front();
         screen_queue.pop();
 
+        // Never press a button more than thrice
         if (dist_to_screen[current] == 3) continue;
 
         // Hit another button
@@ -113,6 +115,41 @@ int sum_of_reachable_numbers_in_3_presses(const std::string& buttons_str) {
     // Sum all encountered screens
     int sum = 0;
     for (const int screen : dist_to_screen | std::views::keys) {
+        sum += screen;
+    }
+    return sum;
+}
+
+int sum_of_reachable_numbers_not_exceeding_4_digits(const std::string& buttons_str) {
+    const std::vector<std::string> buttons = split(buttons_str, ' ');
+
+    std::queue<int> screen_queue;
+    std::unordered_set<int> visited_screens;
+    screen_queue.push(0);
+    visited_screens.insert(0);
+
+    // Breadth-first search
+    while (!screen_queue.empty()) {
+        const int current = screen_queue.front();
+        screen_queue.pop();
+
+        // Hit another button
+        for (const std::string& button : buttons) {
+            const int neighbour = apply_button(current, button);
+
+            // Never exceed 4 digits
+            if (neighbour > 9999) continue;
+
+            if (!visited_screens.contains(neighbour)) {
+                visited_screens.insert(neighbour);
+                screen_queue.push(neighbour);
+            }
+        }
+    }
+
+    // Sum all encountered screens
+    int sum = 0;
+    for (const int screen : visited_screens) {
         sum += screen;
     }
     return sum;
