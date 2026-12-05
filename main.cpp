@@ -9,8 +9,8 @@
 static void day_1() {
     const std::vector<int> ids = read_ints("inputs/day_1.txt");
 
-    std::cout << "Multiple of three most common ids: " << multiple_of_three_most_common(ids) << std::endl;
-    std::cout << "Multiple of three least common ids: " << multiple_of_three_least_common(ids) << std::endl;
+    std::cout << "Product of three most common ids: " << product_of_three_most_common(ids) << std::endl;
+    std::cout << "Product of three least common ids: " << product_of_three_least_common(ids) << std::endl;
 }
 
 static void day_2() {

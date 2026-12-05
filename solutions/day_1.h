@@ -7,9 +7,9 @@
 #include <vector>
 
 
-int multiple_of_three_most_common(const std::vector<int>& ids);
+int product_of_three_most_common(const std::vector<int>& ids);
 
-int multiple_of_three_least_common(const std::vector<int>& ids);
+int product_of_three_least_common(const std::vector<int>& ids);
 
 
 #endif //ADVENT_OF_CODE_26_DAY_1_H
