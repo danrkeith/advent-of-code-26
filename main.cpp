@@ -5,6 +5,7 @@
 #include "solutions/day_2.h"
 #include "solutions/day_3.h"
 #include "solutions/day_4.h"
+#include "solutions/day_5.h"
 
 static void day_1() {
     const std::vector<int> ids = read_ints("inputs/day_1.txt");
@@ -35,6 +36,12 @@ static void day_4() {
     std::cout << "Minimum instructions as one barcode: " << minimum_instructions_as_one_barcode(barcodes) << std::endl;
 }
 
+static void day_5() {
+    const std::string buttons = read_string("inputs/day_5.txt");
+
+    std::cout << "Sum of reachable numbers: " << sum_of_reachable_numbers(buttons) << std::endl;
+}
+
 int main() {
     int day;
 
@@ -55,6 +62,9 @@ int main() {
                 break;
             case 4:
                 day_4();
+                break;
+            case 5:
+                day_5();
                 break;
             default:
                 std::cout << "Invalid day" << std::endl;
