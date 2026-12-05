@@ -6,68 +6,77 @@
 
 #include <algorithm>
 #include <format>
+#include <map>
 
 
-static void append(std::string& screen, const char c) {
-    if (screen == "0") {
-        screen = c;
-    } else {
-        screen += c;
+static int value_of(const char c) {
+    return c - '0';
+}
+
+static int append(const int screen, const char c) {
+    return screen * 10 + value_of(c);
+}
+
+static int multiply(const int screen, const char c) {
+    return screen * value_of(c);
+}
+
+static int divide(const int screen, const char c) {
+    return screen / value_of(c);
+}
+
+static int find_and_replace(const int screen, const char find, const char replace) {
+    std::string screen_rep = std::to_string(screen);
+    std::ranges::replace(screen_rep, find, replace);
+    return std::stoi(screen_rep);
+}
+
+static int convert_to_octal(int screen) {
+    int result = 0;
+    int place = 1;
+
+    while (screen != 0) {
+        result += (screen % 8) * place;
+        screen /= 8;
+        place *= 10;
     }
+
+    return result;
 }
 
-static void multiply(std::string& screen, const char c) {
-    int screen_value = std::stoi(screen);
-    screen_value *= c - '0';
-    screen = std::to_string(screen_value);
+static int backspace(const int screen) {
+    return screen / 10;
 }
 
-static void divide(std::string& screen, const char c) {
-    int screen_value = std::stoi(screen);
-    screen_value /= c - '0';
-    screen = std::to_string(screen_value);
-}
-
-static void convert_to_octal(std::string& screen) {
-    int screen_value = std::stoi(screen);
-    screen = std::format("{:o}", screen_value);
-}
-
-static void backspace(std::string& screen) {
-    if (screen.size() == 1) {
-        screen = "0";
-    } else {
-        screen.pop_back();
-    }
-}
-
-static void apply_button(std::string& screen, const std::string& button) {
+static int apply_button(const int screen, const std::string& button) {
     switch (button[1]) {
         case '*':
-            multiply(screen, button[2]);
-            break;
+            return multiply(screen, button[2]);
         case '/':
-            divide(screen, button[2]);
-            break;
+            return divide(screen, button[2]);
         case 'o':
-            convert_to_octal(screen);
-            break;
+            return convert_to_octal(screen);
         case 'b':
-            backspace(screen);
-            break;
+            return backspace(screen);
         default:
             switch (button[2]) {
                 case '-':
-                    std::ranges::replace(screen, button[1], button[4]);
-                    break;
+                    return find_and_replace(screen, button[1], button[4]);
                 default:
-                    append(screen, button[1]);
+                    return append(screen, button[1]);
             }
     }
 }
 
 int sum_of_reachable_numbers(const std::string& buttons) {
-    std::string screen = "0";
+    int screen = 0;
+
+    screen = apply_button(screen, "[9]");
+    screen = apply_button(screen, "[*6]");
+    screen = apply_button(screen, "[/3]");
+    screen = apply_button(screen, "[1->3]");
+    screen = apply_button(screen, "[oct]");
+    screen = apply_button(screen, "[bksp]");
 
     return 0;
 }
