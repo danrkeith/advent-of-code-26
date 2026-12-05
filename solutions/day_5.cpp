@@ -97,16 +97,16 @@ int sum_of_reachable_numbers_in_3_presses(const std::string& buttons_str) {
         int current = screen_queue.front();
         screen_queue.pop();
 
-        if (dist_to_screen[current] != 3) {
-            // Hit another button
-            for (const std::string& button : buttons) {
-                const int neighbour = apply_button(current, button);
-                const int dist_to_neighbour_via_current = dist_to_screen[current] + 1;
+        if (dist_to_screen[current] == 3) continue;
 
-                if (!dist_to_screen.contains(neighbour) || dist_to_neighbour_via_current < dist_to_screen[neighbour]) {
-                    dist_to_screen[neighbour] = dist_to_neighbour_via_current;
-                    screen_queue.push(neighbour);
-                }
+        // Hit another button
+        for (const std::string& button : buttons) {
+            const int neighbour = apply_button(current, button);
+            const int dist_to_neighbour_via_current = dist_to_screen[current] + 1;
+
+            if (!dist_to_screen.contains(neighbour) || dist_to_neighbour_via_current < dist_to_screen[neighbour]) {
+                dist_to_screen[neighbour] = dist_to_neighbour_via_current;
+                screen_queue.push(neighbour);
             }
         }
     }
