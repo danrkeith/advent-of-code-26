@@ -85,9 +85,7 @@ static int apply_button(const int screen, const std::string& button) {
     }
 }
 
-int sum_of_reachable_numbers_in_3_presses(const std::string& buttons_str) {
-    const std::vector<std::string> buttons = split(buttons_str, ' ');
-
+int sum_of_reachable_numbers_in_3_presses(const std::vector<std::string>& buttons) {
     std::queue<int> screen_queue;
     std::unordered_map<int, int> dist_to_screen;
     screen_queue.push(0);
@@ -120,9 +118,7 @@ int sum_of_reachable_numbers_in_3_presses(const std::string& buttons_str) {
     return sum;
 }
 
-int sum_of_reachable_numbers_not_exceeding_4_digits(const std::string& buttons_str) {
-    const std::vector<std::string> buttons = split(buttons_str, ' ');
-
+int sum_of_reachable_numbers_not_exceeding_4_digits(const std::vector<std::string>& buttons) {
     std::queue<int> screen_queue;
     std::unordered_set<int> visited_screens;
     screen_queue.push(0);

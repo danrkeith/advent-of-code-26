@@ -12,6 +12,8 @@ std::vector<int> read_ints(const std::string& file_path);
 
 std::string read_string(const std::string& file_path);
 
+std::vector<std::string> read_string_and_split(const std::string& file_path, char delimiter = ' ');
+
 std::vector<std::string> read_strings(const std::string& file_path);
 
 std::vector<std::vector<bool>> read_boolean_grid(const std::string& file_path, char true_char = '#');

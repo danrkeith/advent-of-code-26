@@ -38,7 +38,7 @@ static void day_4() {
 }
 
 static void day_5() {
-    const std::string buttons = read_string("inputs/day_5.txt");
+    const std::vector<std::string> buttons = read_string_and_split("inputs/day_5.txt");
 
     std::cout << "Sum of reachable numbers in 3 presses: " << sum_of_reachable_numbers_in_3_presses(buttons) << std::endl;
     std::cout << "Sum of reachable numbers not exceeding 4 digits: " << sum_of_reachable_numbers_not_exceeding_4_digits(buttons) << std::endl;

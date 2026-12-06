@@ -55,6 +55,10 @@ std::string read_string(const std::string& file_path) {
     return buffer.str();
 }
 
+std::vector<std::string> read_string_and_split(const std::string& file_path, const char delimiter) {
+    return split(read_string(file_path), delimiter);
+}
+
 std::vector<std::string> read_strings(const std::string& file_path) {
     std::ifstream file(file_path);
 
