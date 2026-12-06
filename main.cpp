@@ -6,6 +6,7 @@
 #include "solutions/day_3.h"
 #include "solutions/day_4.h"
 #include "solutions/day_5.h"
+#include "solutions/day_6.h"
 
 static void day_1() {
     const std::vector<int> ids = read_ints("inputs/day_1.txt");
@@ -43,6 +44,12 @@ static void day_5() {
     std::cout << "Sum of reachable numbers not exceeding 4 digits: " << sum_of_reachable_numbers_not_exceeding_4_digits(buttons) << std::endl;
 }
 
+static void day_6() {
+    const std::unordered_map<int, std::vector<int>> connections = read_map_of_vectors("inputs/day_6.txt");
+
+    std::cout << "Center node: " << center_node(connections) << std::endl;
+}
+
 int main() {
     int day;
 
@@ -66,6 +73,9 @@ int main() {
                 break;
             case 5:
                 day_5();
+                break;
+            case 6:
+                day_6();
                 break;
             default:
                 std::cout << "Invalid day" << std::endl;
