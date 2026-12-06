@@ -48,6 +48,9 @@ static void day_6() {
     const std::unordered_map<int, std::vector<int>> connections = read_map_of_vectors("inputs/day_6.txt");
 
     std::cout << "Center node: " << center_node(connections) << std::endl;
+
+    auto [first, second] = coordinate_of_node_2026(connections);
+    std::cout << "Coordinate of node 2026: " << first << "," << second << std::endl;
 }
 
 int main() {

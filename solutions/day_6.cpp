@@ -7,15 +7,23 @@
 #include <queue>
 #include <unordered_set>
 
-int center_node(const std::unordered_map<int, std::vector<int>>& connections) {
-    std::unordered_map<int, std::vector<int>> complete_connections;
+static std::unordered_map<int, std::unordered_set<int>> complete(
+    const std::unordered_map<int, std::vector<int>>& connections
+) {
+    std::unordered_map<int, std::unordered_set<int>> complete_connections;
 
     for (std::pair<int, std::vector<int>> connection : connections) {
         for (const int adjacency : connection.second) {
-            complete_connections[connection.first].push_back(adjacency);
-            complete_connections[adjacency].push_back(connection.first);
+            complete_connections[connection.first].insert(adjacency);
+            complete_connections[adjacency].insert(connection.first);
         }
     }
+
+    return complete_connections;
+}
+
+int center_node(const std::unordered_map<int, std::vector<int>>& connections) {
+    std::unordered_map<int, std::unordered_set<int>> complete_connections = complete(connections);
 
     // Collect corners
     std::vector<int> corners;
@@ -58,4 +66,13 @@ int center_node(const std::unordered_map<int, std::vector<int>>& connections) {
     }
 
     return furthest_node;
+}
+
+std::pair<int, int> coordinate_of_node_2026(
+    const std::unordered_map<int, std::vector<int>>& connections,
+    std::pair<int, int> node_1_coordinate,
+    std::pair<int, int> node_2_coordinate,
+    std::pair<int, int> node_3_coordinate
+) {
+    return {0, 0};
 }
