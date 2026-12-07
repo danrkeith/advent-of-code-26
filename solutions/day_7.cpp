@@ -29,54 +29,45 @@ static Point string_to_point(const std::string& s) {
     return {std::stoi(parts[0]), std::stoi(parts[1])};
 }
 
-static Point find(const std::string& target, LocationMap& location_map, InstructionMap& instruction_map) {
-    if (location_map.contains(target)) {
-        return location_map[target];
-    }
+static Point find_with_location_map(
+    const std::string& target,
+    LocationMap& location_map,
+    InstructionMap& instruction_map
+);
 
+static Point find(const std::string& target, LocationMap& location_map, InstructionMap& instruction_map) {
     for (const std::string& instruction : instruction_map[target]) {
         switch (instruction[0]) {
             // At
-            case 'a': {
-                Point coordinates = string_to_point(instruction.substr(3));
-
-                location_map[target] = coordinates;
-                return coordinates;
-            }
+            case 'a':
+                return string_to_point(instruction.substr(3));
 
             // Between
             case 'b': {
                 const std::vector<std::string> instruction_parts = split(instruction.substr(8), " and ");
 
-                const Point a = find(instruction_parts[0], location_map, instruction_map);
-                const Point b = find(instruction_parts[1], location_map, instruction_map);
+                const Point a = find_with_location_map(instruction_parts[0], location_map, instruction_map);
+                const Point b = find_with_location_map(instruction_parts[1], location_map, instruction_map);
 
                 if (a == Point{-1, -1} || b == Point{-1, -1}) {
                     break;
                 }
 
-                Point coordinates{(a.first + b.first) / 2, (a.second + b.second) / 2};
-
-                location_map[target] = coordinates;
-                return coordinates;
+                return {(a.first + b.first) / 2, (a.second + b.second) / 2};
             }
 
             // From
             default: {
                 const std::vector<std::string> instruction_parts = split(instruction, " from ");
 
-                const Point from = find(instruction_parts[1], location_map, instruction_map);
+                const Point from = find_with_location_map(instruction_parts[1], location_map, instruction_map);
                 if (from == Point{-1, -1}) {
                     break;
                 }
 
                 const Point translation = string_to_point(instruction_parts[0]);
 
-
-                Point coordinates{from.first + translation.first, from.second + translation.second};
-
-                location_map[target] = coordinates;
-                return coordinates;
+                return {from.first + translation.first, from.second + translation.second};
             }
         }
     }
@@ -84,10 +75,25 @@ static Point find(const std::string& target, LocationMap& location_map, Instruct
     return {-1, -1};
 }
 
+static Point find_with_location_map(
+    const std::string& target,
+    LocationMap& location_map,
+    InstructionMap& instruction_map
+) {
+    if (location_map.contains(target)) {
+        return location_map[target];
+    }
+
+    Point point = find(target, location_map, instruction_map);
+
+    location_map[target] = point;
+    return point;
+}
+
 Point coordinates_of_shovel(const std::vector<std::string>& instructions) {
     InstructionMap instruction_map = map_instructions(instructions);
 
     LocationMap location_map;
 
-    return find("SHOVEL", location_map, instruction_map);
+    return find_with_location_map("SHOVEL", location_map, instruction_map);
 }
