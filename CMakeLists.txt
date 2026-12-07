@@ -12,4 +12,6 @@ file(GLOB SOLUTION_FILES CONFIGURE_DEPENDS
 add_executable(advent_of_code_26 main.cpp
         input.cpp
         input.h
-        ${SOLUTION_FILES})
+        ${SOLUTION_FILES}
+        util.cpp
+        util.h)

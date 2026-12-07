@@ -9,17 +9,7 @@
 #include <sstream>
 #include <unordered_map>
 
-static std::vector<std::string> split(const std::string& str, const char del) {
-    std::stringstream ss(str);
-    std::vector<std::string> tokens;
-
-    std::string token;
-    while (std::getline(ss, token, del)) {
-        tokens.push_back(token);
-    }
-
-    return tokens;
-}
+#include "util.h"
 
 static void print_file_not_open_error(const std::string& file_path) {
     std::cerr << "Error: Could not open file at " << std::filesystem::absolute(file_path) << "\n";

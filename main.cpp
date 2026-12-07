@@ -7,6 +7,7 @@
 #include "solutions/day_4.h"
 #include "solutions/day_5.h"
 #include "solutions/day_6.h"
+#include "solutions/day_7.h"
 
 static void day_1() {
     const std::vector<int> ids = read_ints("inputs/day_1.txt");
@@ -49,8 +50,15 @@ static void day_6() {
 
     std::cout << "Center node: " << center_node(connections) << std::endl;
 
-    auto [first, second] = coordinate_of_node_2026(connections);
-    std::cout << "Coordinate of node 2026: " << first << "," << second << std::endl;
+    const std::pair<int, int> coordinates = coordinate_of_node_2026(connections);
+    std::cout << "Coordinate of node 2026: " << coordinates.first << "," << coordinates.second << std::endl;
+}
+
+static void day_7() {
+    const std::vector<std::string> instructions = read_strings("inputs/day_7.txt");
+
+    const std::pair<int, int> coordinates = coordinates_of_shovel(instructions);
+    std::cout << "Coordinates of shovel: " << coordinates.first << "," << coordinates.second << std::endl;
 }
 
 int main() {
