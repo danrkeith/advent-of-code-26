@@ -88,6 +88,9 @@ int main() {
             case 6:
                 day_6();
                 break;
+            case 7:
+                day_7();
+                break;
             default:
                 std::cout << "Invalid day" << std::endl;
         }

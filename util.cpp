@@ -4,18 +4,16 @@
 
 #include "util.h"
 
-#include <sstream>
+#include <ranges>
 #include <string>
 #include <vector>
 
-std::vector<std::string> split(const std::string& str, const char del) {
-    std::stringstream ss(str);
-    std::vector<std::string> tokens;
+std::vector<std::string> split(const std::string& str, const std::string& delim) {
+    return str
+        | std::views::split(delim)
+        | std::ranges::to<std::vector<std::string>>();
+}
 
-    std::string token;
-    while (std::getline(ss, token, del)) {
-        tokens.push_back(token);
-    }
-
-    return tokens;
+std::vector<std::string> split(const std::string& str, const char delim) {
+    return split(str, std::string(1, delim));
 }

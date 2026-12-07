@@ -8,7 +8,9 @@
 #include <vector>
 
 
-std::vector<std::string> split(const std::string& str, char del);
+std::vector<std::string> split(const std::string& str, char delim);
+
+std::vector<std::string> split(const std::string& str, const std::string& delim);
 
 
 #endif //ADVENT_OF_CODE_26_UTIL_H
