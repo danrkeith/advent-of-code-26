@@ -6,10 +6,12 @@
 
 #include <algorithm>
 #include <queue>
+#include <ranges>
 #include <unordered_set>
 
 using AdjList = std::unordered_map<int, std::unordered_set<int>>;
 using CoordinateMap = std::unordered_map<int, std::pair<int, int>>;
+using Point = std::pair<int, int>;
 
 static AdjList create_adj_list(
     const std::unordered_map<int, std::vector<int>>& connections
@@ -72,12 +74,12 @@ int center_node(const std::unordered_map<int, std::vector<int>>& connections) {
     return furthest_node;
 }
 
-static std::pair<int, int> calculate_coordinate(
+static Point calculate_coordinate(
     const int node,
     const AdjList& adj_list,
     const CoordinateMap& coordinates
 ) {
-    std::pair<int, int> coordinate = {0, 0};
+    Point coordinate = {0, 0};
 
     for (int adj_node : adj_list.at(node)) {
         if (coordinates.contains(adj_node)) {
@@ -137,15 +139,86 @@ static CoordinateMap label_with_coordinates(
     return coordinates;
 }
 
-std::pair<int, int> coordinate_of_node_2026(
+static void translate(CoordinateMap& coordinates, const Point& translate_by) {
+    for (Point& coordinate : coordinates | std::views::values) {
+        coordinate.first += translate_by.first;
+        coordinate.second += translate_by.second;
+    }
+}
+
+static void rotate(CoordinateMap& coordinates, const Point& pivot) {
+    for (Point& coordinate : coordinates | std::views::values) {
+        const int d_first = coordinate.first - pivot.first;
+        const int d_second = coordinate.second - pivot.second;
+
+        coordinate.first = pivot.first + d_second;
+        coordinate.second = pivot.second - d_first;
+    }
+}
+
+static void flip(CoordinateMap& coordinates, const Point& pivot) {
+    for (Point& coordinate : coordinates | std::views::values) {
+        const int d_first = coordinate.first - pivot.first;
+        const int d_second = coordinate.second - pivot.second;
+
+        coordinate.first = pivot.first + d_second;
+        coordinate.second = pivot.second + d_first;
+    }
+}
+
+static void reflect(
+    CoordinateMap& coordinates,
+    const Point& pivot,
+    const Point& axis_point
+) {
+    const int d_first = axis_point.first - pivot.first;
+    const int d_second = axis_point.second - pivot.second;
+    const int length_squared = d_first * d_first + d_second * d_second;
+
+    for (Point& coordinate : coordinates | std::views::values) {
+        const int first = coordinate.first - pivot.first;
+        const int second = coordinate.second - pivot.second;
+
+        const int projection = 2 * (first * d_first + second * d_second) / length_squared;
+
+        coordinate.first = pivot.first + projection * d_first - first;
+        coordinate.second = pivot.second + projection * d_second - second;
+    }
+}
+
+Point coordinate_of_node_2026(
     const std::unordered_map<int, std::vector<int>>& connections,
-    std::pair<int, int> node_1_coordinate,
-    std::pair<int, int> node_2_coordinate,
-    std::pair<int, int> node_3_coordinate
+    const Point& node_1_coordinate,
+    const Point& node_2_coordinate,
+    const Point& node_3_coordinate
 ) {
     const AdjList adj_list = create_adj_list(connections);
 
-    const CoordinateMap coordinates = label_with_coordinates(adj_list);
+    CoordinateMap coordinates = label_with_coordinates(adj_list);
 
-    return {0, 0};
+    // Align node 1
+    const Point translate_by {
+        node_1_coordinate.first - coordinates[1].first,
+        node_1_coordinate.second - coordinates[1].second
+    };
+    translate(coordinates, translate_by);
+
+    // Align node 2
+    for (int i = 0; i < 8; ++i) {
+        if (coordinates[2] == node_2_coordinate) {
+            break;
+        }
+
+        rotate(coordinates, coordinates[1]);
+        if (i == 3) {
+            flip(coordinates, coordinates[1]);
+        }
+    }
+
+    // Align node 3
+    if (coordinates[3] != node_3_coordinate) {
+        reflect(coordinates, node_1_coordinate, node_2_coordinate);
+    }
+
+    return coordinates[2026];
 }
