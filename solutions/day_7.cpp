@@ -9,19 +9,35 @@
 #include <unordered_map>
 
 using Point = std::pair<int, int>;
-using InstructionMap = std::unordered_map<std::string, std::vector<std::string>>;
-using LocationMap = std::unordered_map<std::string, Point>;
 
-static InstructionMap map_instructions(const std::vector<std::string>& instructions) {
-    InstructionMap mapped_instructions;
-
-    for (const std::string& instruction : instructions) {
-        std::vector<std::string> parts = split(instruction, " is ");
-        mapped_instructions[parts[0]].push_back(parts[1]);
-    }
-
-    return mapped_instructions;
+static Point operator+(const Point& a, const Point& b) {
+    return {a.first + b.first, a.second + b.second};
 }
+
+static Point operator/(const Point& a, const int b) {
+    return {a.first / b, a.second / b};
+}
+
+namespace {
+    enum class Operation {
+        At,
+        Translation,
+        Midpoint
+    };
+
+    struct Rule {
+        std::string resolves;
+        Operation operation;
+        std::string prereq_a;
+        std::string prereq_b;
+        Point prereq_point;
+
+        Rule() : operation(Operation::At) {}
+    };
+}
+
+using RuleMap = std::unordered_map<std::string, std::vector<Rule>>;
+using LocationMap = std::unordered_map<std::string, Point>;
 
 static Point string_to_point(const std::string& s) {
     const std::vector<std::string> parts = split(s, ',');
@@ -29,45 +45,61 @@ static Point string_to_point(const std::string& s) {
     return {std::stoi(parts[0]), std::stoi(parts[1])};
 }
 
+static Rule string_to_rule(const std::string& s) {
+    Rule rule;
+
+    const std::vector<std::string> parts = split(s, " is ");
+    rule.resolves = parts[0];
+
+    switch (parts[1][0]) {
+        case 'a': {
+            rule.operation = Operation::At;
+            rule.prereq_point = string_to_point(parts[1].substr(3));
+            break;
+        }
+        case 'b': {
+            rule.operation = Operation::Midpoint;
+
+            const std::vector<std::string> inner_parts = split(parts[1].substr(8), " and ");
+            rule.prereq_a = inner_parts[0];
+            rule.prereq_b = inner_parts[1];
+
+            break;
+        }
+        default: {
+            rule.operation = Operation::Translation;
+
+            const std::vector<std::string> inner_parts = split(parts[1], " from ");
+            rule.prereq_point = string_to_point(inner_parts[0]);
+            rule.prereq_a = inner_parts[1];
+
+            break;
+        }
+    }
+
+    return rule;
+}
+
 static Point find_with_location_map(
     const std::string& target,
     LocationMap& location_map,
-    InstructionMap& instruction_map
+    RuleMap& rule_map
 );
 
-static Point find(const std::string& target, LocationMap& location_map, InstructionMap& instruction_map) {
-    for (const std::string& instruction : instruction_map[target]) {
-        switch (instruction[0]) {
-            // At
-            case 'a':
-                return string_to_point(instruction.substr(3));
+static Point find(const std::string& target, LocationMap& location_map, RuleMap& rule_map) {
+    for (const Rule& rule : rule_map[target]) {
+        switch (rule.operation) {
+            case Operation::At:
+                return rule.prereq_point;
 
-            // Between
-            case 'b': {
-                const std::vector<std::string> instruction_parts = split(instruction.substr(8), " and ");
+            case Operation::Midpoint:
+                return (
+                           find_with_location_map(rule.prereq_a, location_map, rule_map)
+                           + find_with_location_map(rule.prereq_b, location_map, rule_map)
+                       ) / 2;
 
-                const Point a = find_with_location_map(instruction_parts[0], location_map, instruction_map);
-                const Point b = find_with_location_map(instruction_parts[1], location_map, instruction_map);
-
-                if (a == Point{-1, -1} || b == Point{-1, -1}) {
-                    break;
-                }
-
-                return {(a.first + b.first) / 2, (a.second + b.second) / 2};
-            }
-
-            // From
-            default: {
-                const std::vector<std::string> instruction_parts = split(instruction, " from ");
-
-                const Point from = find_with_location_map(instruction_parts[1], location_map, instruction_map);
-                if (from == Point{-1, -1}) {
-                    break;
-                }
-
-                const Point translation = string_to_point(instruction_parts[0]);
-
-                return {from.first + translation.first, from.second + translation.second};
+            case Operation::Translation: {
+                return find_with_location_map(rule.prereq_a, location_map, rule_map) + rule.prereq_point;
             }
         }
     }
@@ -78,22 +110,34 @@ static Point find(const std::string& target, LocationMap& location_map, Instruct
 static Point find_with_location_map(
     const std::string& target,
     LocationMap& location_map,
-    InstructionMap& instruction_map
+    RuleMap& rule_map
 ) {
     if (location_map.contains(target)) {
         return location_map[target];
     }
 
-    Point point = find(target, location_map, instruction_map);
+    Point point = find(target, location_map, rule_map);
 
     location_map[target] = point;
     return point;
 }
 
 Point coordinates_of_shovel(const std::vector<std::string>& instructions) {
-    InstructionMap instruction_map = map_instructions(instructions);
-
+    RuleMap rule_map;
     LocationMap location_map;
 
-    return find_with_location_map("SHOVEL", location_map, instruction_map);
+
+    for (const std::string& instruction : instructions) {
+        Rule rule = string_to_rule(instruction);
+
+        if (rule.operation == Operation::At) {
+            // Resolve At operations on this pass through
+            location_map[rule.resolves] = rule.prereq_point;
+        } else {
+            rule_map[rule.resolves].push_back(rule);
+        }
+    }
+
+
+    return find_with_location_map("SHOVEL", location_map, rule_map);
 }
