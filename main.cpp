@@ -57,8 +57,11 @@ static void day_6() {
 static void day_7() {
     const std::vector<std::string> instructions = read_strings("inputs/day_7.txt");
 
-    const std::pair<int, int> coordinates = coordinates_of_shovel(instructions);
-    std::cout << "Coordinates of shovel: " << coordinates.first << "," << coordinates.second << std::endl;
+    const std::pair<int, int> shovel_coordinates = coordinates_of_shovel(instructions);
+    std::cout << "Coordinates of shovel: " << shovel_coordinates.first << "," << shovel_coordinates.second << std::endl;
+
+    const std::pair<int, int> x_coordinates = coordinates_of_x(instructions);
+    std::cout << "Coordinates of x: " << x_coordinates.first << "," << x_coordinates.second << std::endl;
 }
 
 int main() {

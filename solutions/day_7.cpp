@@ -3,6 +3,9 @@
 //
 
 #include "day_7.h"
+
+#include <flat_set>
+
 #include "../util.h"
 
 #include <ranges>
@@ -18,6 +21,18 @@ static Point operator/(const Point& a, const int b) {
     return {a.first / b, a.second / b};
 }
 
+static Point midpoint(const Point& a, const Point& b) {
+    return (a + b) / 2;
+}
+
+static Point string_to_point(const std::string& s) {
+    const std::vector<std::string> parts = split(s, ',');
+
+    return {std::stoi(parts[0]), std::stoi(parts[1])};
+}
+
+using LocationMap = std::unordered_map<std::string, Point>;
+
 namespace {
     enum class Operation {
         At,
@@ -32,18 +47,23 @@ namespace {
         std::string prereq_b;
         Point prereq_point;
 
-        Rule() : operation(Operation::At) {}
+        Rule() : operation(Operation::At) {
+        }
+    };
+
+    struct RuleComparator {
+        bool operator()(const Rule& a, const Rule& b) const {
+            return a.operation == Operation::At || b.operation == Operation::Midpoint;
+        }
+    };
+
+    enum class Status {
+        Found,
+        Unfindable
     };
 }
 
-using RuleMap = std::unordered_map<std::string, std::vector<Rule>>;
-using LocationMap = std::unordered_map<std::string, Point>;
-
-static Point string_to_point(const std::string& s) {
-    const std::vector<std::string> parts = split(s, ',');
-
-    return {std::stoi(parts[0]), std::stoi(parts[1])};
-}
+using RuleMap = std::unordered_map<std::string, std::flat_set<Rule, RuleComparator>>;
 
 static Rule string_to_rule(const std::string& s) {
     Rule rule;
@@ -80,64 +100,56 @@ static Rule string_to_rule(const std::string& s) {
     return rule;
 }
 
-static Point find_with_location_map(
-    const std::string& target,
-    LocationMap& location_map,
-    RuleMap& rule_map
-);
-
-static Point find(const std::string& target, LocationMap& location_map, RuleMap& rule_map) {
+static std::pair<Status, Point> find(const std::string& target, RuleMap& rule_map) {
     for (const Rule& rule : rule_map[target]) {
         switch (rule.operation) {
-            case Operation::At:
-                return rule.prereq_point;
+            case Operation::At: {
+                return {Status::Found, rule.prereq_point};
+            }
 
-            case Operation::Midpoint:
-                return (
-                           find_with_location_map(rule.prereq_a, location_map, rule_map)
-                           + find_with_location_map(rule.prereq_b, location_map, rule_map)
-                       ) / 2;
+            case Operation::Midpoint: {
+                const auto& [a_status, a] = find(rule.prereq_a, rule_map);
+                const auto& [b_status, b] = find(rule.prereq_b, rule_map);
+
+                if (a_status == Status::Unfindable || b_status == Status::Unfindable) {
+                    break;
+                }
+
+                return {Status::Found, midpoint(a, b)};
+            }
 
             case Operation::Translation: {
-                return find_with_location_map(rule.prereq_a, location_map, rule_map) + rule.prereq_point;
+                const auto& [a_status, a] = find(rule.prereq_a, rule_map);
+
+                if (a_status == Status::Unfindable) {
+                    break;
+                }
+
+                return {Status::Found, a + rule.prereq_point};
             }
         }
     }
 
-    return {-1, -1};
+    return {Status::Unfindable, {}};
 }
 
-static Point find_with_location_map(
-    const std::string& target,
-    LocationMap& location_map,
-    RuleMap& rule_map
-) {
-    if (location_map.contains(target)) {
-        return location_map[target];
-    }
-
-    Point point = find(target, location_map, rule_map);
-
-    location_map[target] = point;
-    return point;
-}
-
-Point coordinates_of_shovel(const std::vector<std::string>& instructions) {
+static Point coordinates_of(const std::string& target, const std::vector<std::string>& instructions) {
     RuleMap rule_map;
     LocationMap location_map;
-
 
     for (const std::string& instruction : instructions) {
         Rule rule = string_to_rule(instruction);
 
-        if (rule.operation == Operation::At) {
-            // Resolve At operations on this pass through
-            location_map[rule.resolves] = rule.prereq_point;
-        } else {
-            rule_map[rule.resolves].push_back(rule);
-        }
+        rule_map[rule.resolves].insert(rule);
     }
 
+    return find(target, rule_map).second;
+}
 
-    return find_with_location_map("SHOVEL", location_map, rule_map);
+Point coordinates_of_shovel(const std::vector<std::string>& instructions) {
+    return coordinates_of("SHOVEL", instructions);
+}
+
+Point coordinates_of_x(const std::vector<std::string>& instructions) {
+    return coordinates_of("X", instructions);
 }

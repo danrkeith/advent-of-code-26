@@ -11,5 +11,7 @@
 
 std::pair<int, int> coordinates_of_shovel(const std::vector<std::string>& instructions);
 
+std::pair<int, int> coordinates_of_x(const std::vector<std::string>& instructions);
+
 
 #endif //ADVENT_OF_CODE_26_DAY_7_H
